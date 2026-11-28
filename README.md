@@ -53,6 +53,11 @@ flutter pub get
   ```bash
   flutter run -d chrome
   ```
+- **Build Web for GitHub Pages:**
+  ```bash
+  flutter build web --base-href /Leaflens_ML_Model.io/
+  ```
+  Live site (once GitHub Pages is enabled on the `gh-pages` branch): [https://Hujefa06.github.io/Leaflens_ML_Model.io/](https://Hujefa06.github.io/Leaflens_ML_Model.io/)
 
 ### 3. Run on Android
 Connect an Android device with USB debugging enabled (or start an Android emulator) and run:
