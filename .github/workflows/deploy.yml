@@ -1,4 +1,4 @@
-name: Deploy LeafLens Web to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -10,28 +10,21 @@ permissions:
 
 jobs:
   build-and-deploy:
-    name: Build Web & Deploy to gh-pages
     runs-on: ubuntu-latest
-
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v3
 
-      - name: Set up Flutter
+      - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
-          cache: true
+          channel: 'stable'
 
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Build Flutter Web for GitHub Pages
+      - name: Build Web
         run: flutter build web --base-href /Leaflens_ML_Model.io/
 
-      - name: Deploy to gh-pages branch
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./build/web
-          publish_branch: gh-pages
