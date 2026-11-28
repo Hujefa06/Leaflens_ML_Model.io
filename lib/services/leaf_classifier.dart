@@ -43,7 +43,11 @@ class TFLiteLeafClassifier implements PlantDiseaseClassifier {
       throw StateError('Labels asset "$labelsAssetPath" contains no classes.');
     }
 
-    _interpreter = await Interpreter.fromAsset(modelAssetPath);
+        final options = InterpreterOptions();
+    if (kIsWeb) {
+      options.useXNNPACK = false; // Disables the crashing runtime for Chrome
+    }
+    _interpreter = await Interpreter.fromAsset(modelAssetPath, options: options);
     _initialized = true;
   }
 
@@ -177,15 +181,16 @@ Object preprocessImageToTensorBuffer({
       }
       return buffer;
 
-    case TensorType.float32:
+        case TensorType.float32:
       final buffer = Float32List(elementCount);
       var offset = 0;
       for (var y = 0; y < height; y++) {
         for (var x = 0; x < width; x++) {
           final pixel = resized.getPixel(x, y);
-          buffer[offset++] = pixel.r.toDouble();
-          buffer[offset++] = pixel.g.toDouble();
-          buffer[offset++] = pixel.b.toDouble();
+          // FIX: Normalize RGB values to 0.0 - 1.0 for the web model
+          buffer[offset++] = pixel.r.toDouble() / 255.0;
+          buffer[offset++] = pixel.g.toDouble() / 255.0;
+          buffer[offset++] = pixel.b.toDouble() / 255.0;
         }
       }
       return buffer;
