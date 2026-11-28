@@ -43,11 +43,7 @@ class TFLiteLeafClassifier implements PlantDiseaseClassifier {
       throw StateError('Labels asset "$labelsAssetPath" contains no classes.');
     }
 
-        final options = InterpreterOptions();
-    if (kIsWeb) {
-      options.useXNNPACK = false; // Disables the crashing runtime for Chrome
-    }
-    _interpreter = await Interpreter.fromAsset(modelAssetPath, options: options);
+        _interpreter = await Interpreter.fromAsset(modelAssetPath);
     _initialized = true;
   }
 
